@@ -1,0 +1,97 @@
+/* ==========================================
+   ScamSense - Responsive Styles
+   ========================================== */
+
+/* These responsive rules are included in style.css
+   for better organization, but kept here for
+   modularity */
+
+/* Mobile-first approach is used throughout */
+@media (max-width: 1024px) {
+    /* Already covered in style.css */
+}
+
+@media (max-width: 768px) {
+    .navbar-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: var(--bg-primary);
+        flex-direction: column;
+        padding: 20px;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .navbar-links.active {
+        display: flex;
+    }
+
+    .navbar-toggle {
+        display: block;
+    }
+
+    .answer-options,
+    .answer-options-challenge,
+    .quiz-options {
+        grid-template-columns: 1fr;
+    }
+
+    .messages-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .about-content,
+    .hero-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .logo-hero {
+        order: 2;
+        max-width: 100%;
+    }
+
+    .about-image {
+        order: 2;
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-heading {
+        font-size: 2rem;
+    }
+
+    .section-header h2 {
+        font-size: 2rem;
+    }
+
+    .stat-number {
+        font-size: 2rem;
+    }
+
+    .scenario-card {
+        padding: 25px;
+    }
+
+    .answer-option,
+    .quiz-option {
+        padding: 15px;
+    }
+
+    .message-card {
+        padding: 20px;
+    }
+}

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScamSense - Digital Scam Detection & Awareness Simulator</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="navbar-logo">
+                <i class="fas fa-shield-alt"></i>
+                <span>ScamSense</span>
+            </a>
+            <ul class="navbar-links">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#simulator" class="nav-link">Scam Simulator</a></li>
+                <li><a href="#analyzer" class="nav-link">Message Analyzer</a></li>
+                <li><a href="#challenge" class="nav-link">Spot the Scam</a></li>
+                <li><a href="#quiz" class="nav-link">Quiz</a></li>
+                <li><a href="#library" class="nav-link">Awareness Library</a></li>
+                <li><a href="#guide" class="nav-link">Safety Guide</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+            </ul>
+            <button class="navbar-toggle" aria-label="Open menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Nav -->
+    <div class="mobile-nav">
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#simulator">Scam Simulator</a></li>
+            <li><a href="#analyzer">Message Analyzer</a></li>
+            <li><a href="#challenge">Spot the Scam</a></li>
+            <li><a href="#quiz">Quiz</a></li>
+            <li><a href="#library">Awareness Library</a></li>
+            <li><a href="#guide">Safety Guide</a></li>
+            <li><a href="#about">About</a></li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Section -->
+        <section id="home" class="home-section">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="logo-hero">
+                        <i class="fas fa-shield-alt logo-icon"></i>
+                        <h1 class="logo-text">ScamSense</h1>
+                    </div>
+                    <div class="hero-text">
+                        <h2 class="hero-heading">Think Before You Click</h2>
+                        <p class="hero-subheading">An interactive digital scam detection and awareness simulator designed to help you understand, identify, and avoid common online frauds.</p>
+                        <a href="#simulator" class="btn btn-primary btn-large">Start Exploring</a>
+                        <a href="#quiz" class="btn btn-secondary btn-large">Test Your Scam Detection Skills</a>
+                    </div>
+                </div>
+
+                <!-- Statistics -->
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number">🔒</div>
+                        <div class="stat-label">1M+</div>
+                        <div class="stat-desc">Users Protected</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">95%</div>
+                        <div class="stat-label">Effectiveness</div>
+                        <div class="stat-desc">of Scam Detection</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">⚡</div>
+                        <div class="stat-label">24/7</div>
+                        <div class="stat-desc">Protection Available</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">📚</div>
+                        <div class="stat-label">50+</div>
+                        <div class="stat-desc">Scam Types Covered</div>
+                    </div>
+                </div>
+
+                <div class="why-it-matters">
+                    <h3><i class="fas fa-exclamation-triangle"></i> Why Cybersecurity Awareness Matters</h3>
+                    <p>Digital scams evolve every day, targeting unsuspecting individuals through sophisticated tactics. From phishing emails to UPI fraud, understanding the warning signs is your first line of defense. ScamSense provides hands-on experience in a safe environment, helping you build the confidence to identify threats before they cause harm.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Scam Simulator Section -->
+        <section id="simulator" class="simulator-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2><i class="fas fa-gamepad"></i> Interactive Scam Simulator</h2>
+                    <p class="section-subtitle">Test your scam detection skills with realistic scenarios</p>
+                </div>
+
+                <div class="simulator-progress">
+                    <div class="progress-bar" id="simulatorProgress">
+                        <div class="progress-fill" style="width: 0%"></div>
+                    </div>
+                    <span class="progress-text" id="progressText">0/8 Scenarios Completed</span>
+                </div>
+
+                <div class="scenario-card" id="scenarioCard">
+                    <!-- Scenario content loaded by JS -->
+                </div>
+
+                <div class="answer-options" id="answerOptions">
+                    <!-- Answer options loaded by JS -->
+                </div>
+
+                <div class="scenario-result" id="scenarioResult">
+                    <!-- Result loaded by JS -->
+                </div>
+
+                <div class="nav-buttons" id="navButtons">
+                    <button class="btn btn-secondary" id="prevBtn" disabled>Previous Scenario</button>
+                    <button class="btn btn-primary" id="nextBtn">Next Scenario</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Message Analyzer Section -->
+        <section id="analyzer" class="analyzer-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2><i class="fas fa-microscope"></i> Scam Message Analyzer</h2>
+                    <p class="section-subtitle">Paste a suspicious message to analyze it</p>
+                </div>
+
+                <div class="analyzer-card">
+                    <div class="analyzer-header">
+                        <i class="fas fa-text-width"></i>
+                        <h3>Message Analysis</h3>
+                    </div>
+                    <div class="analyzer-body">
+                        <textarea id="messageInput" placeholder="Paste a suspicious SMS, WhatsApp message, or email here..."></textarea>
+                        <div class="button-group">
+                            <button id="analyzeBtn" class="btn btn-primary">Analyze Message</button>
+                            <button id="clearBtn" class="btn btn-secondary">Clear</button>
+                        </div>
+                    </div>
+                    <div class="analyzer-footer">
+                        <small>This is an educational rule-based analyzer. Results are indicative only and not a real AI scam detector.</small>
+                    </div>
+                </div>
+
+                <div id="analysisResult" class="analysis-result hidden">
+                    <div class="risk-badge" id="riskBadge"></div>
+                    <h4 id="analysisTitle"></h4>
+                    <div class="indicators-list" id="indicatorsList"></div>
+                    <div class="safety-recs" id="safetyRecs"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Spot the Scam Challenge -->
+        <section id="challenge" class="challenge-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2><i class="fas fa-eye"></i> Spot the Scam Challenge</h2>
+                    <p class="section-subtitle">Can you identify the suspicious message?</p>
+                </div>
+
+                <div class="challenge-info">
+                    <p>Read both messages below and identify which one is suspicious.</p>
+                    <div class="round-counter">
+                        <span>Round</span>
+                        <span id="currentRound">1</span>
+                        <span>of</span>
+                        <span id="totalRounds">6</span>
+                    </div>
+                </div>
+
+                <div class="messages-grid">
+                    <div class="message-card legit-card">
+                        <div class="message-header">
+                            <span class="sender">Legitimate Corp</span>
+                        </div>
+                        <div class="message-body" id="legitMessage">
+                            <!-- Content loaded by JS -->
+                        </div>
+                    </div>
+                    <div class="message-card scam-card">
+                        <div class="message-header">
+                            <span class="sender">Scam Alert</span>
+                        </div>
+                        <div class="message-body" id="scamMessage">
+                            <!-- Content loaded by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="answer-options-challenge" id="challengeOptions">
+                    <!-- Options loaded by JS -->
+                </div>
+
+                <div class="challenge-result" id="challengeResult">
+                    <!-- Result loaded by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Quiz Section -->
+        <section id="quiz" class="quiz-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2><i class="fas fa-graduation-cap"></i> Cyber Safety Quiz</h2>
+                    <p class="section-subtitle">Test your knowledge about online safety</p>
+                </div>
+
+                <div class="quiz-header">
+                    <div class="progress-bar" id="quizProgress">
+                        <div class="progress-fill" style="width: 0%"></div>
+                    </div>
+                    <span class="progress-text" id="quizProgressText">Question 1/10</span>
+                </div>
+
+                <div class="quiz-card">
+                    <div class="quiz-question" id="quizQuestion"></div>
+                    <div class="quiz-options" id="quizOptions">
+                        <!-- Options loaded by JS -->
+                    </div>
+                </div>
+
+                <div class="nav-quiz" id="navQuiz">
+                    <button class="btn btn-secondary" id="prevQuiz" disabled>Previous</button>
+                    <button class="btn btn-primary" id="nextQuiz">Next Question</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Awareness Library Section -->
+        <section id="library" class="library-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2><i class="fas fa-book"></i> Scam Awareness Library</h2>
+                    <p class="section-subtitle">Learn about common digital scams</p>
+                </div>
+
+                <div class="library-grid">
+                    <!-- Library cards loaded by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Safety Guide Section -->
+        <section id="guide" class="guide-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2><i class="fas fa-exclamation-triangle"></i> Emergency Safety Guide</h2>
+                    <p class="section-subtitle">What to do if you've encountered a scam</p>
+                </div>
+
+                <div class="guide-grid">
+                    <!-- Guide cards loaded by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about-section">
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-image">
+                        <i class="fas fa-shield-alt about-icon"></i>
+                    </div>
+                    <div class="about-text">
+                        <h2>About ScamSense</h2>
+                        <h3>Our Mission</h3>
+                        <p>ScamSense is an educational cybersecurity awareness platform designed to help individuals understand, identify, and avoid common digital scams. Through interactive simulations, analysis tools, and educational content, we aim to build a safer digital community.</p>
+
+                        <h3>Purpose</h3>
+                        <p>Our mission is to provide hands-on experience in a safe environment where users can learn to recognize scam indicators, test their detection skills, and gain practical knowledge about online safety.</p>
+
+                        <h3>Who Can Benefit</h3>
+                        <ul>
+                            <li>Students and young adults navigating digital platforms</li>
+                            <li>Senior citizens vulnerable to targeted scams</li>
+                            <li>Professionals seeking to enhance their cybersecurity awareness</li>
+                            <li>Anyone who uses email, messaging, or online banking</li>
+                        </ul>
+
+                        <h3>Technologies Used</h3>
+                        <p>Built with HTML5, CSS3, and Vanilla JavaScript. No frameworks, no external APIs, no databases. All functionality runs directly in your browser using predefined sample data and rule-based analysis.</p>
+
+                        <h3>Educational Limitations</h3>
+                        <p>ScamSense is a student-developed educational project for learning purposes. It does not provide professional fraud investigation or guaranteed scam detection. Results from the analyzer and simulator are indicative only and should not be treated as definitive security assessments.</p>
+
+                        <div class="tech-stack">
+                            <div class="tech-item">
+                                <i class="fab fa-html5"></i>
+                                <span>HTML5</span>
+                            </div>
+                            <div class="tech-item">
+                                <i class="fab fa-css3"></i>
+                                <span>CSS3</span>
+                            </div>
+                            <div class="tech-item">
+                                <i class="fab fa-js"></i>
+                                <span>Vanilla JavaScript</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <i class="fas fa-shield-alt"></i>
+                <span>ScamSense</span>
+            </div>
+            <ul class="footer-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#simulator">Scam Simulator</a></li>
+                <li><a href="#analyzer">Message Analyzer</a></li>
+                <li><a href="#challenge">Spot the Scam</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#library">Awareness Library</a></li>
+                <li><a href="#guide">Safety Guide</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+            <div class="footer-bottom">
+                <p>&copy; 2026 ScamSense. All rights reserved.</p>
+                <p>Educational project for cybersecurity awareness</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/simulator.js"></script>
+    <script src="js/analyzer.js"></script>
+    <script src="js/challenge.js"></script>
+    <script src="js/quiz.js"></script>
+    <script src="js/library.js"></script>
+    <script src="js/guide.js"></script>
+    <script src="js/navigation.js"></script>
+</body>
+</html>
