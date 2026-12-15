@@ -29,9 +29,10 @@
             <nav>
                 <ul id="navLinks" class="nav-links">
                     <li><a href="#home" onclick="closeMenu()">Home</a></li>
+                    <li><a href="#investigation" onclick="closeMenu()">Investigation Room</a></li>
                     <li><a href="#simulator" onclick="closeMenu()">Scam Simulator</a></li>
                     <li><a href="#checker" onclick="closeMenu()">Message Checker</a></li>
-                    <li><a href="#quiz" onclick="closeMenu()">Safety Quiz</a></li>
+                    <li><a href="#quiz" onclick="closeMenu()">Cyber IQ Quiz</a></li>
                     <li><a href="#tips" onclick="closeMenu()">Safety Tips</a></li>
                 </ul>
             </nav>
@@ -43,16 +44,32 @@
         <section id="home" class="hero-section">
             <div class="container">
                 <div class="hero-box">
-                    <span class="badge">Digital Scam Awareness Simulator</span>
+                    <span class="badge">Interactive Digital Scam Detection &amp; Awareness Simulator</span>
                     <h1 class="hero-title">Think Before You Click</h1>
                     <p class="hero-description">
-                        ScamSense is an interactive cybersecurity learning platform designed to help you
-                        recognize common online frauds, spot suspicious messages, and practice safe digital habits.
+                        Step into the Scam Investigation Room to act as a cyber detective, inspect real-world clues,
+                        test your Cyber IQ, and practice spotting digital frauds safely.
                     </p>
                     <div class="hero-buttons">
-                        <a href="#simulator" class="btn btn-primary">Start Scam Simulator</a>
-                        <a href="#checker" class="btn btn-outline">Check a Message</a>
-                        <a href="#quiz" class="btn btn-outline">Take Safety Quiz</a>
+                        <a href="#investigation" class="btn btn-detective">Enter Investigation Room</a>
+                        <a href="#quiz" class="btn btn-primary">Cyber IQ Challenge</a>
+                        <a href="#simulator" class="btn btn-outline">Scam Simulator</a>
+                        <a href="#checker" class="btn btn-outline">Message Checker</a>
+                    </div>
+                </div>
+
+                <!-- Highlight Spotlight Banner for Main Feature -->
+                <div class="spotlight-card">
+                    <div class="spotlight-content">
+                        <span class="spotlight-tag">Featured Experience • Cyber Detective Mode</span>
+                        <h2>Scam Investigation Room – Become a Cyber Detective</h2>
+                        <p>
+                            Inspect 5 simulated digital crime cases—from fake delivery texts and job offers to UPI traps
+                            and bank alerts. Uncover hidden clues, classify each threat, and earn your Investigator Rank.
+                        </p>
+                    </div>
+                    <div class="spotlight-action">
+                        <a href="#investigation" class="btn btn-detective">Start Case #01 →</a>
                     </div>
                 </div>
 
@@ -73,10 +90,10 @@
                     </div>
 
                     <div class="card overview-card">
-                        <div class="card-icon">📝</div>
-                        <h3>Cyber Safety Quiz</h3>
-                        <p>Test your knowledge with 5 multiple-choice questions and see your awareness score.</p>
-                        <a href="#quiz" class="card-link">Start Quiz →</a>
+                        <div class="card-icon">🧠</div>
+                        <h3>Cyber IQ Challenge</h3>
+                        <p>Test the lessons learned from your case investigations with 5 connected questions.</p>
+                        <a href="#quiz" class="card-link">Test Cyber IQ →</a>
                     </div>
 
                     <div class="card overview-card">
@@ -89,7 +106,207 @@
             </div>
         </section>
 
-        <!-- Section B: Scam Simulator -->
+        <!-- Section B: Scam Investigation Room (Main Feature) -->
+        <section id="investigation" class="section investigation-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="badge badge-purple">Cyber Detective Dashboard</span>
+                    <h2>Scam Investigation Room – Become a Cyber Detective</h2>
+                    <p>Examine simulated case files, inspect all four evidence clues, classify the threat, and earn your final rank.</p>
+                </div>
+
+                <div class="detective-dashboard">
+                    <!-- Investigation Board (Active Case View) -->
+                    <div id="investigationBoard">
+                        <!-- Top HUD Bar -->
+                        <div class="hud-bar">
+                            <div class="hud-left">
+                                <span id="caseCounter" class="status-pill">Case 1 of 5</span>
+                                <span id="caseStepLabel" class="status-pill step-pill">Step 1: Case Briefing</span>
+                            </div>
+                            <div class="hud-right">
+                                <span id="caseCluesBadge" class="status-pill">Clues Inspected: 0 / 4</span>
+                                <span id="invScoreDisplay" class="status-pill score-pill">Score: 0 pts</span>
+                            </div>
+                        </div>
+
+                        <!-- Case File Status Strip -->
+                        <div class="case-files-strip">
+                            <div class="case-file-pill case-pill-item">Case 01</div>
+                            <div class="case-file-pill case-pill-item">Case 02</div>
+                            <div class="case-file-pill case-pill-item">Case 03</div>
+                            <div class="case-file-pill case-pill-item">Case 04</div>
+                            <div class="case-file-pill case-pill-item">Case 05</div>
+                        </div>
+
+                        <!-- Step 1: Case Briefing -->
+                        <div class="case-briefing-box">
+                            <div class="briefing-top">
+                                <span id="caseNumberTag" class="case-tag">CASE FILE #01</span>
+                                <span id="caseChannelTag" class="channel-tag">Channel: SMS</span>
+                            </div>
+                            <h3 id="caseTitle" class="case-title">Case Title</h3>
+                            <p id="caseBriefingText" class="case-briefing-text"></p>
+
+                            <div class="exhibit-box">
+                                <div class="exhibit-header">
+                                    <span class="exhibit-label">Simulated Evidence Exhibit</span>
+                                    <span id="caseSender" class="exhibit-sender">Sender Info</span>
+                                </div>
+                                <p id="caseExhibitContent" class="exhibit-content"></p>
+                            </div>
+
+                            <div id="briefingActions" class="briefing-actions">
+                                <button class="btn btn-detective" onclick="startInvestigation()">Begin Investigation →</button>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Evidence Inspection -->
+                        <div id="evidencePanel" class="investigation-stage hidden">
+                            <div class="stage-header">
+                                <h3>Step 2: Evidence Inspection</h3>
+                                <p>Click each clue card below to inspect the evidence. Inspecting all 4 clues awards a +10 bonus!</p>
+                            </div>
+
+                            <div class="evidence-grid">
+                                <button type="button" id="clueCard0" class="evidence-card clue-card-btn" onclick="inspectClue(0)">
+                                    <div class="evidence-card-top">
+                                        <span id="clueTitle0" class="clue-title">Clue 1</span>
+                                        <span id="clueStatus0" class="clue-status">Click to Inspect</span>
+                                    </div>
+                                    <p id="clueDetail0" class="clue-detail">Click this card to analyze this piece of evidence.</p>
+                                </button>
+
+                                <button type="button" id="clueCard1" class="evidence-card clue-card-btn" onclick="inspectClue(1)">
+                                    <div class="evidence-card-top">
+                                        <span id="clueTitle1" class="clue-title">Clue 2</span>
+                                        <span id="clueStatus1" class="clue-status">Click to Inspect</span>
+                                    </div>
+                                    <p id="clueDetail1" class="clue-detail">Click this card to analyze this piece of evidence.</p>
+                                </button>
+
+                                <button type="button" id="clueCard2" class="evidence-card clue-card-btn" onclick="inspectClue(2)">
+                                    <div class="evidence-card-top">
+                                        <span id="clueTitle2" class="clue-title">Clue 3</span>
+                                        <span id="clueStatus2" class="clue-status">Click to Inspect</span>
+                                    </div>
+                                    <p id="clueDetail2" class="clue-detail">Click this card to analyze this piece of evidence.</p>
+                                </button>
+
+                                <button type="button" id="clueCard3" class="evidence-card clue-card-btn" onclick="inspectClue(3)">
+                                    <div class="evidence-card-top">
+                                        <span id="clueTitle3" class="clue-title">Clue 4</span>
+                                        <span id="clueStatus3" class="clue-status">Click to Inspect</span>
+                                    </div>
+                                    <p id="clueDetail3" class="clue-detail">Click this card to analyze this piece of evidence.</p>
+                                </button>
+                            </div>
+
+                            <p id="clueWarning" class="clue-warning hidden"></p>
+
+                            <div id="proceedDecisionRow" class="action-row">
+                                <button class="btn btn-primary" onclick="showDecisionStage()">Classify This Case →</button>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Investigator Decision -->
+                        <div id="decisionPanel" class="investigation-stage hidden">
+                            <div class="stage-header">
+                                <h3>Step 3: Investigator Decision</h3>
+                                <p>Based on the evidence you inspected, how do you classify this case?</p>
+                            </div>
+
+                            <div class="decision-grid">
+                                <button type="button" id="decisionBtn0" class="decision-btn" onclick="submitDecision(0)">
+                                    <span class="decision-icon">✅</span>
+                                    <span class="decision-label">Genuine</span>
+                                    <span class="decision-sub">Safe and legitimate communication</span>
+                                </button>
+
+                                <button type="button" id="decisionBtn1" class="decision-btn" onclick="submitDecision(1)">
+                                    <span class="decision-icon">⚠️</span>
+                                    <span class="decision-label">Suspicious</span>
+                                    <span class="decision-sub">Needs caution and verification</span>
+                                </button>
+
+                                <button type="button" id="decisionBtn2" class="decision-btn" onclick="submitDecision(2)">
+                                    <span class="decision-icon">🚨</span>
+                                    <span class="decision-label">Definitely a Scam</span>
+                                    <span class="decision-sub">Clear fraud or phishing attempt</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Step 4: Investigation Report -->
+                        <div id="reportPanel" class="report-panel hidden">
+                            <div id="reportVerdictBanner" class="report-verdict"></div>
+
+                            <div class="report-grid">
+                                <div class="report-block">
+                                    <h4>Why This Situation Is Dangerous or Safe</h4>
+                                    <p id="reportRiskText"></p>
+                                </div>
+                                <div class="report-block">
+                                    <h4>What To Do in Real Life</h4>
+                                    <p id="reportActionText"></p>
+                                </div>
+                            </div>
+
+                            <div class="report-clues-box">
+                                <h4>Complete Evidence Breakdown</h4>
+                                <ul id="reportCluesList" class="report-clues-list"></ul>
+                            </div>
+
+                            <div class="action-row">
+                                <button id="nextCaseBtn" class="btn btn-detective" onclick="nextCase()">Next Case →</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Final Investigator Rank Summary -->
+                    <div id="investigationSummary" class="summary-screen hidden">
+                        <span class="badge badge-purple">Investigation Complete</span>
+                        <h3>Final Investigator Dossier</h3>
+
+                        <div id="finalRankBadge" class="rank-badge">Scam Detective</div>
+                        <p id="finalRankDesc" class="final-remark"></p>
+
+                        <div class="summary-stats-grid">
+                            <div class="summary-stat">
+                                <span class="stat-caption">Cases Completed</span>
+                                <strong id="sumCases">5 / 5</strong>
+                            </div>
+                            <div class="summary-stat">
+                                <span class="stat-caption">Correct Decisions</span>
+                                <strong id="sumCorrect">0 / 5</strong>
+                            </div>
+                            <div class="summary-stat">
+                                <span class="stat-caption">Total Points</span>
+                                <strong id="sumPoints">0 / 150</strong>
+                            </div>
+                            <div class="summary-stat">
+                                <span class="stat-caption">Clues Inspected</span>
+                                <strong id="sumClues">0 / 20</strong>
+                            </div>
+                        </div>
+
+                        <div class="rank-guide">
+                            <strong>Rank Criteria:</strong>
+                            0–59 pts: Cyber Rookie &nbsp;|&nbsp;
+                            60–109 pts: Scam Detective &nbsp;|&nbsp;
+                            110–150 pts: Cyber Expert
+                        </div>
+
+                        <div class="summary-actions">
+                            <a href="#quiz" class="btn btn-detective">Test Your Cyber IQ →</a>
+                            <button class="btn btn-secondary" onclick="restartInvestigation()">Restart Investigation</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section C: Scam Simulator -->
         <section id="simulator" class="section section-alt">
             <div class="container">
                 <div class="section-header">
@@ -135,7 +352,7 @@
             </div>
         </section>
 
-        <!-- Section C: Message Checker -->
+        <!-- Section D: Message Checker -->
         <section id="checker" class="section">
             <div class="container">
                 <div class="section-header">
@@ -161,15 +378,20 @@
             </div>
         </section>
 
-        <!-- Section D: Cyber Safety Quiz -->
+        <!-- Section E: Cyber IQ Challenge (Connected to Investigation Room) -->
         <section id="quiz" class="section section-alt">
             <div class="container">
                 <div class="section-header">
-                    <h2>Cyber Safety Quiz</h2>
-                    <p>Answer 5 multiple-choice questions to test how well you can spot digital scams.</p>
+                    <span class="badge">Case-Based Assessment</span>
+                    <h2>Cyber IQ Challenge</h2>
+                    <p>Apply what you learned in the Scam Investigation Room to answer 5 case-based questions.</p>
                 </div>
 
                 <div class="card interactive-card">
+                    <div class="quiz-top-link">
+                        <a href="#investigation" class="card-link">← Return to Scam Investigation Room</a>
+                    </div>
+
                     <div id="quizBox">
                         <div class="status-bar">
                             <span id="quizProgress" class="status-pill">Question 1 of 5</span>
@@ -194,16 +416,20 @@
 
                     <!-- Quiz Final Result -->
                     <div id="quizResult" class="result-screen hidden">
-                        <h3>Quiz Completed!</h3>
+                        <h3>Cyber IQ Result</h3>
+                        <div id="quizLevelBadge" class="rank-badge">Cyber Aware</div>
                         <p id="quizFinalScore" class="final-score-text"></p>
                         <p id="quizFinalRemark" class="final-remark"></p>
-                        <button class="btn btn-primary" onclick="restartQuiz()">Restart Quiz</button>
+                        <div class="summary-actions">
+                            <button class="btn btn-primary" onclick="restartQuiz()">Restart Quiz</button>
+                            <a href="#investigation" class="btn btn-outline">Back to Investigation Room</a>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Section E: Safety Tips -->
+        <!-- Section F: Safety Tips -->
         <section id="tips" class="section">
             <div class="container">
                 <div class="section-header">
